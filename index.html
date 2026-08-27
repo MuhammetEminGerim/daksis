@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAKSİS MAKİNE OTOMASYON | Endüstriyel Yazılım & Robotik Çözümler</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --page-bg: #f8fafc;
+            --frame-border: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(226, 232, 240, 0.6) 100%);
+            --card-bg: rgba(255, 255, 255, 0.84);
+            --card-inner-shadow: inset 0px 1px 1px 0px rgba(255, 255, 255, 0.95);
+            --frame-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(0, 0, 0, 0.02);
+            
+            --text-primary: #09090b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent-orange: #ff7a18;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(ellipse 90% 50% at 50% 0%, rgba(224, 236, 252, 0.45) 0%, transparent 100%),
+                radial-gradient(ellipse 70% 40% at 90% 45%, rgba(241, 245, 249, 0.5) 0%, transparent 100%),
+                radial-gradient(ellipse 80% 50% at 10% 85%, rgba(226, 232, 240, 0.35) 0%, transparent 100%);
+            background-attachment: fixed;
+            background-size: cover;
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ================= LIGHT LIQUID GLASS NAVBAR ================= */
+        .nav-wrapper {
+            position: fixed;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 0 20px;
+            pointer-events: none;
+            animation: navFadeDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes navFadeDown {
+            from { opacity: 0; transform: translateY(-20px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .floating-pill {
+            pointer-events: auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            width: 100%;
+            max-width: 900px;
+            height: 58px;
+            padding: 0 10px 0 18px;
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: 999px;
+            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .floating-pill:hover {
+            background: rgba(255, 255, 255, 0.55);
+            border-color: rgba(15, 23, 42, 0.14);
+            box-shadow: 0 14px 36px -8px rgba(15, 23, 42, 0.12);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        .nav-logo img {
+            height: 34px;
+            width: auto;
+            max-width: 130px;
+            object-fit: contain;
+            display: block;
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            box-shadow: none;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-logo:hover img {
+            transform: scale(1.04);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-link {
+            position: relative;
+            padding: 8px 16px;
+            color: rgba(20, 20, 25, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 999px;
+            transition: color 0.25s ease, background 0.25s ease;
+            white-space: nowrap;
+            z-index: 2;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #0a0a0c;
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.65);
+            color: #0a0a0c;
+            box-shadow: inset 0px 1px 1px rgba(255, 255, 255, 0.9), 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-indicator {
+            position: absolute;
+            top: 50%;
+            height: 32px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transform: translateY(-50%);
+            pointer-events: none;
+            opacity: 0;
+            transition: left 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+                        width 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+                        opacity 0.2s ease;
+            z-index: 1;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        /* Obsidian Tactile CTA Pill Button */
+        .nav-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 20px;
+            background: linear-gradient(180deg, rgb(38, 38, 42) 0%, rgb(8, 8, 10) 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 700;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.28), 
+                        inset 0px -1px 1px 0px rgba(0, 0, 0, 0.5), 
+                        0px 6px 16px rgba(0, 0, 0, 0.25);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, filter 0.25s ease;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .nav-cta-btn:hover {
+            box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.4), 
+                        0 8px 24px rgba(0, 0, 0, 0.35);
+            filter: brightness(1.1);
+            transform: scale(1.03);
+        }
+
+        .nav-cta-btn svg { width: 14px; height: 14px; transition: transform 0.2s ease; }
+        .nav-cta-btn:hover svg { transform: translateX(3px); }
+
+        .nav-hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px 6px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            height: 38px;
+            width: 38px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.05);
+            transition: background 0.2s ease;
+        }
+
+        .nav-hamburger:hover { background: rgba(0, 0, 0, 0.1); }
+        .nav-hamburger span {
+            display: block;
+            width: 18px;
+            height: 2px;
+            background: #0a0a0c;
+            border-radius: 2px;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+            transform-origin: center;
+        }
+
+        .nav-hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .nav-hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
+        .nav-hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .mobile-dropdown {
+            position: absolute;
+            top: 70px;
+            left: 20px;
+            right: 20px;
+            background: rgba(250, 250, 252, 0.98);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.15);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: auto;
+            opacity: 0;
+            transform: translateY(-10px) scale(0.97);
+            transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            visibility: hidden;
+        }
+
+        .mobile-dropdown.open { opacity: 1; transform: translateY(0) scale(1); visibility: visible; }
+        .mobile-dropdown a {
+            color: rgba(20, 20, 25, 0.85);
+            text-decoration: none;
+            padding: 12px 16px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .mobile-dropdown a:hover, .mobile-dropdown a.active {
+            background: rgba(0, 0, 0, 0.05);
+            color: #0a0a0c;
+        }
+        .mobile-dropdown .mobile-cta {
+            margin-top: 10px;
+            text-align: center;
+            justify-content: center;
+            padding: 14px;
+            font-size: 1rem;
+            color: #ffffff;
+        }
+
+        @media (max-width: 820px) {
+            .nav-menu { display: none; }
+            .nav-cta-btn { display: none; }
+            .nav-hamburger { display: flex; }
+            .floating-pill { padding: 0 14px; }
+        }
+
+        /* ================= HERO & 3D CANVAS ================= */
+        .scroll-konteyner {
+            height: 360vh; 
+            position: relative;
+        }
+
+        .hero {
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            overflow: hidden;
+            box-sizing: border-box;
+            background: #0f1218;
+        }
+
+        canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            background: #0f1218;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(8, 10, 14, 0.82) 0%, rgba(8, 10, 14, 0.45) 45%, rgba(8, 10, 14, 0.08) 85%);
+            pointer-events: none;
+        }
+
+        .reklam-metni {
+            position: relative;
+            z-index: 2;
+            max-width: 580px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 8%;
+            box-sizing: border-box;
+        }
+
+        .hero-badge-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            width: fit-content;
+            box-shadow: inset 0px 1px 1px rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-badge-tag .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-orange);
+            box-shadow: 0 0 8px var(--accent-orange);
+        }
+
+        .reklam-metni h1 {
+            font-size: 3.4rem;
+            line-height: 1.15;
+            font-weight: 800;
+            margin: 0 0 20px 0;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .reklam-metni p {
+            font-size: 1.12rem;
+            color: rgba(255, 255, 255, 0.75);
+            line-height: 1.65;
+            margin-bottom: 32px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn-primary {
+            padding: 14px 32px;
+            background: linear-gradient(180deg, rgb(38, 38, 42) 0%, rgb(8, 8, 10) 100%);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 999px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.28), 
+                        inset 0px -1px 1px 0px rgba(0, 0, 0, 0.5), 
+                        0 8px 24px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .hero-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.4), 
+                        0 12px 32px rgba(0, 0, 0, 0.55);
+        }
+
+        .hero-btn-secondary {
+            padding: 14px 28px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 999px;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            box-shadow: inset 0px 1px 1px rgba(255, 255, 255, 0.25);
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .hero-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .scroll-down-hint {
+            position: absolute;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 2;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.75rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            font-weight: 600;
+            pointer-events: none;
+        }
+
+        .mouse-icon {
+            width: 22px;
+            height: 34px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 14px;
+            position: relative;
+        }
+
+        .mouse-icon::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 7px;
+            background: #ffffff;
+            border-radius: 2px;
+            animation: mouseScroll 1.5s infinite ease-in-out;
+        }
+
+        @keyframes mouseScroll {
+            0% { transform: translate(-50%, 0); opacity: 1; }
+            100% { transform: translate(-50%, 14px); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .reklam-metni { padding-left: 6%; padding-right: 6%; max-width: 100%; }
+            .reklam-metni h1 { font-size: 2.5rem; }
+            .hero-actions { flex-direction: column; align-items: stretch; }
+            .hero-btn-primary, .hero-btn-secondary { text-align: center; justify-content: center; }
+        }
+
+        /* ================= GENERAL SECTION WRAPPER ================= */
+        .section-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 90px 24px 100px 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 50px auto;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 999px;
+            color: #0a0a0c;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin: 0 0 14px 0;
+            letter-spacing: -0.02em;
+            color: #0a0a0c;
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* ================= DYNAMIC SERVICES HOVER LIST (LUMINOUS LIQUID GLASS) ================= */
+        .services-hover-frame {
+            width: 100%;
+            padding: 1.5px;
+            border-radius: 36px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(226, 232, 240, 0.55) 100%);
+            box-shadow: 0 16px 40px -12px rgba(15, 23, 42, 0.06), 
+                        0 2px 6px rgba(0, 0, 0, 0.02);
+            margin-bottom: 40px;
+        }
+
+        .services-hover-inner {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(24px) saturate(140%);
+            -webkit-backdrop-filter: blur(24px) saturate(140%);
+            border-radius: 34px;
+            padding: 44px 48px;
+            display: flex;
+            align-items: stretch;
+            gap: 52px;
+            box-shadow: inset 0px 1px 1px 0px rgba(255, 255, 255, 1);
+            min-height: 540px;
+        }
+
+        /* Sol Görsel Sahnesi */
+        .services-image-stage {
+            flex: 0 0 48%;
+            border-radius: 28px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), 
+                        0 16px 36px -8px rgba(15, 23, 42, 0.14);
+            background: #f1f5f9;
+            min-height: 450px;
+        }
+
+        .service-img-item {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(1.06);
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+
+        .service-img-item.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+            z-index: 2;
+        }
+
+        .service-img-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .service-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.5) 100%);
+            pointer-events: none;
+        }
+
+        .service-img-badge {
+            position: absolute;
+            bottom: 22px;
+            left: 22px;
+            z-index: 3;
+            background: rgba(15, 23, 42, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            padding: 7px 18px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Sağ Liste Konteyneri */
+        .services-list-container {
+            flex: 1 1 52%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .service-list-item {
+            padding: 22px 0;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+            cursor: pointer;
+            transition: all 0.28s ease;
+            position: relative;
+        }
+
+        .service-list-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-item-num {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #94a3b8;
+            transition: color 0.28s ease, transform 0.28s ease;
+            padding-top: 4px;
+            letter-spacing: 0.05em;
+        }
+
+        .service-list-item.active .service-item-num,
+        .service-list-item:hover .service-item-num {
+            color: #0f172a;
+            transform: translateX(3px);
+        }
+
+        .service-item-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-item-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .service-item-title {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #64748b;
+            letter-spacing: -0.02em;
+            margin: 0;
+            transition: color 0.28s ease;
+        }
+
+        .service-list-item.active .service-item-title,
+        .service-list-item:hover .service-item-title {
+            color: #0f172a;
+        }
+
+        .service-item-arrow {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(241, 245, 249, 0.85);
+            border: 1px solid rgba(203, 213, 225, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            flex-shrink: 0;
+        }
+
+        .service-item-arrow svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.28s ease;
+        }
+
+        .service-list-item.active .service-item-arrow {
+            background: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+        }
+
+        .service-list-item.active .service-item-arrow svg {
+            transform: translate(2px, -2px);
+        }
+
+        .service-item-desc {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, margin-top 0.35s ease;
+            margin-top: 0;
+        }
+
+        .service-list-item.active .service-item-desc {
+            max-height: 170px;
+            opacity: 1;
+            margin-top: 12px;
+        }
+
+        .service-item-desc p {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0 0 12px 0;
+        }
+
+        .service-item-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 7px 18px;
+            background: #0f172a;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+            transition: all 0.2s ease;
+            width: fit-content;
+        }
+
+        .service-item-link:hover {
+            background: var(--accent-orange);
+            transform: translateX(3px);
+            box-shadow: 0 6px 18px rgba(255, 122, 24, 0.35);
+        }
+
+        @media (max-width: 900px) {
+            .services-hover-inner {
+                flex-direction: column;
+                padding: 28px 22px;
+                gap: 28px;
+            }
+            .services-image-stage {
+                min-height: 280px;
+                width: 100%;
+            }
+            .service-item-title {
+                font-size: 1.30rem;
+            }
+            .service-list-item {
+                padding: 18px 0;
+            }
+        }
+
+        /* ================= REFERENCES & CLIENT LOGO MARQUEE ================= */
+        .references-section-wrapper {
+            width: 100%;
+            max-width: 1360px;
+            margin: 60px auto 80px auto;
+            padding: 0 24px;
+            position: relative;
+        }
+
+        .references-container {
+            text-align: center;
+            max-width: 840px;
+            margin: 0 auto 36px auto;
+        }
+
+        .references-container .section-title {
+            margin-bottom: 14px;
+        }
+
+        .ref-marquee-outer {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 12px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+        }
+
+        .ref-marquee-row {
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            position: relative;
+        }
+
+        .ref-marquee-track {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            width: max-content;
+            will-change: transform;
+        }
+
+        .ref-marquee-left .ref-marquee-track {
+            animation: refMarqueeLeft 36s linear infinite;
+        }
+
+        .ref-marquee-right .ref-marquee-track {
+            animation: refMarqueeRight 36s linear infinite;
+        }
+
+        .ref-marquee-outer:hover .ref-marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes refMarqueeLeft {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+
+        @keyframes refMarqueeRight {
+            0% { transform: translate3d(-50%, 0, 0); }
+            100% { transform: translate3d(0, 0, 0); }
+        }
+
+        .ref-logo-card {
+            flex: 0 0 190px;
+            height: 94px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            border-radius: 20px;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px -3px rgba(15, 23, 42, 0.04),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.95);
+            transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .ref-logo-card img {
+            max-width: 100%;
+            max-height: 50px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: grayscale(100%) contrast(90%);
+            opacity: 0.65;
+            transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .ref-logo-card:hover {
+            background: rgba(255, 255, 255, 0.98);
+            border-color: rgba(15, 23, 42, 0.16);
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 16px 32px -8px rgba(15, 23, 42, 0.12),
+                        0 0 0 1px rgba(255, 122, 24, 0.25);
+        }
+
+        .ref-logo-card:hover img {
+            filter: grayscale(0%) contrast(100%);
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .ref-logo-name {
+            position: absolute;
+            bottom: -24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-4px);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: 0.02em;
+            opacity: 0;
+            transition: all 0.22s ease;
+            pointer-events: none;
+            white-space: nowrap;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 3px 10px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            z-index: 10;
+        }
+
+        .ref-logo-card:hover .ref-logo-name {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .ref-slider-indicator-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .ref-slider-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 18px;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            border-radius: 999px;
+            font-size: 0.82rem;
+            color: #64748b;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .ref-slider-hint svg {
+            width: 14px;
+            height: 14px;
+            color: var(--accent-orange);
+        }
+
+        @media (max-width: 768px) {
+            .references-section-wrapper {
+                margin: 40px auto 50px auto;
+            }
+            .ref-logo-card {
+                flex: 0 0 150px;
+                height: 80px;
+                padding: 10px 16px;
+            }
+            .ref-logo-card img {
+                max-height: 40px;
+            }
+        }
+
+        /* ================= LIGHT LIQUID METAL CARDS & UTILS ================= */
+        /* Outer Chrome Bezel Frame */
+        .liquid-card-frame {
+            padding: 2.5px;
+            border-radius: 36px;
+            background: var(--frame-border);
+            box-shadow: var(--frame-shadow);
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+            display: flex;
+        }
+
+        .liquid-card-frame:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Inner Liquid Metal Surface */
+        .liquid-card-inner {
+            background: var(--card-bg);
+            border-radius: 33.5px;
+            padding: 30px 24px 26px 24px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--card-inner-shadow);
+        }
+
+        .liquid-card-inner h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0a0a0c;
+            margin: 0 0 16px 0;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(10, 10, 12, 0.08);
+        }
+
+        .home-card-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex-grow: 1;
+        }
+
+        .home-card-list li {
+            position: relative;
+            padding-left: 18px;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .home-card-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 7px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #0a0a0c;
+        }
+
+        .liquid-card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #0a0a0c;
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-decoration: none;
+            margin-top: 22px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 999px;
+            width: fit-content;
+            box-shadow: inset 0px 1px 1px rgba(255, 255, 255, 0.9), 0 2px 6px rgba(0, 0, 0, 0.04);
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .liquid-card-link:hover {
+            background: rgba(255, 255, 255, 0.95);
+            transform: translateX(2px);
+        }
+
+        /* ================= HOMEPAGE BOTTOM CARDS (3 COLUMNS) ================= */
+        .home-cards-3 {
+            display: grid;
+            grid-template-columns: 1fr 1.35fr 1fr;
+            gap: 24px;
+        }
+
+        .map-card-wrapper iframe {
+            width: 100%;
+            height: 220px;
+            border: 0;
+            border-radius: 24px;
+            display: block;
+        }
+
+        .contact-box-item { margin-bottom: 12px; }
+        .contact-box-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .contact-box-val a, .contact-box-val span {
+            color: #0a0a0c;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .contact-box-val a:hover { color: var(--accent-orange); }
+
+        .whatsapp-mini-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(180deg, #2ecc71 0%, #25a85c 100%);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-top: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.5), 0 4px 14px rgba(37, 168, 92, 0.25);
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .whatsapp-mini-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        @media (max-width: 960px) {
+            .home-cards-4 { grid-template-columns: repeat(2, 1fr); }
+            .home-cards-3 { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 580px) {
+            .home-cards-4 { grid-template-columns: 1fr; }
+        }
+
+        /* ================= AUTHENTIC FRAMER LIQUID GLASS FOOTER ================= */
+        .footer-liquid-wrapper {
+            width: 100%;
+            max-width: 1140px;
+            margin: 48px auto 24px auto;
+            margin-top: auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .liquid-footer-frame {
+            width: 100%;
+            padding: 3px;
+            border-radius: 36px;
+            background: linear-gradient(180deg, #ffffff 0%, rgba(220, 228, 240, 0.9) 30%, rgba(195, 205, 220, 0.75) 70%, #ffffff 100%);
+            box-shadow: 0 20px 50px -12px rgba(100, 115, 140, 0.16), 
+                        0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .liquid-footer-content {
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.95) 0%, rgba(246, 249, 254, 0.88) 100%);
+            backdrop-filter: blur(28px) saturate(160%);
+            -webkit-backdrop-filter: blur(28px) saturate(160%);
+            border-radius: 33px;
+            padding: 36px 40px 24px 40px;
+            box-shadow: inset 0px 1.5px 1px 0px rgba(255, 255, 255, 1), 
+                        inset 0px -1px 1.5px 0px rgba(160, 175, 200, 0.12);
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .footer-top-row {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .footer-brand-col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            max-width: 320px;
+        }
+
+        .footer-logo-link {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .footer-logo-link img {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.08));
+        }
+
+        .footer-brand-col p {
+            color: #475569;
+            font-size: 0.86rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .footer-newsletter-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 4px;
+        }
+
+        .footer-email-field {
+            flex: 1;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 999px;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            box-shadow: inset 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 
+                        0px 6px 16px -4px rgba(148, 160, 181, 0.15);
+            border: 1px solid rgba(203, 213, 225, 0.8);
+        }
+
+        .footer-email-field input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #0f172a;
+            font-size: 0.84rem;
+            font-family: inherit;
+            width: 100%;
+        }
+
+        .footer-email-field input::placeholder {
+            color: #94a3b8;
+        }
+
+        .footer-glass-btn {
+            height: 38px;
+            padding: 0 18px;
+            background: #0f172a;
+            border: none;
+            border-radius: 999px;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.82rem;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+            transition: transform 0.2s ease, background 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .footer-glass-btn:hover {
+            transform: scale(1.03);
+            background: var(--accent-orange);
+        }
+
+        .footer-links-grid {
+            display: flex;
+            align-items: flex-start;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link-col {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .footer-col-title {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #94a3b8;
+            padding: 4px 10px;
+            margin-bottom: 4px;
+        }
+
+        .footer-nav-link {
+            padding: 5px 12px;
+            color: #475569;
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 500;
+            border-radius: 999px;
+            transition: color 0.2s ease, background 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .footer-nav-link:hover {
+            color: #0f172a;
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .footer-divider {
+            width: 100%;
+            height: 1px;
+            background-color: rgba(15, 23, 42, 0.06);
+        }
+
+        .footer-bottom-row {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-copyright {
+            font-size: 0.80rem;
+            color: #64748b;
+        }
+
+        .footer-social-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-social-pill {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(203, 213, 225, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0f172a;
+            text-decoration: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+        }
+
+        .footer-social-pill:hover {
+            transform: translateY(-2px);
+            background-color: #0f172a;
+            color: #ffffff;
+        }
+
+        .footer-social-pill svg { width: 16px; height: 16px; }
+
+        @media (max-width: 860px) {
+            .liquid-footer-content { padding: 28px 24px 20px 24px; gap: 20px; }
+            .footer-top-row { flex-direction: column; gap: 28px; }
+            .footer-brand-col { max-width: 100%; }
+            .footer-links-grid { width: 100%; justify-content: space-between; gap: 20px; }
+            .footer-bottom-row { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= FLOATING GLASS NAVBAR ================= -->
+    <header class="nav-wrapper">
+        <div class="floating-pill" id="navbar-pill">
+            
+            <!-- Logo -->
+            <a href="index.html" class="nav-logo" title="Daksis Makine Otomasyon">
+                <img src="images/logo.png" alt="Daksis Otomasyon Logo">
+            </a>
+
+            <!-- Desktop Links with Elastic Sliding Indicator -->
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <div class="nav-indicator" id="nav-indicator"></div>
+                    <li><a href="index.html" class="nav-link active">Ana Sayfa</a></li>
+                    <li><a href="biz-kimiz.html" class="nav-link">Kurumsal</a></li>
+                    <li><a href="hizmetlerimiz.html" class="nav-link">Hizmetlerimiz</a></li>
+                    <li><a href="iletisim.html" class="nav-link">İletişim</a></li>
+                </ul>
+            </nav>
+
+            <!-- Right Actions: CTA Button + Hamburger -->
+            <div class="nav-actions">
+                <!-- CTA Button -->
+                <a href="iletisim.html" class="nav-cta-btn" id="magnetic-cta">
+                    <span>Teklif Alın</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+
+                <!-- Mobile Hamburger Button -->
+                <button class="nav-hamburger" id="hamburger-btn" aria-label="Menüyü Aç/Kapat">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div class="mobile-dropdown" id="mobile-dropdown">
+            <a href="index.html" class="active">Ana Sayfa</a>
+            <a href="biz-kimiz.html">Kurumsal</a>
+            <a href="hizmetlerimiz.html">Hizmetlerimiz</a>
+            <a href="iletisim.html">İletişim</a>
+            <a href="iletisim.html" class="nav-cta-btn mobile-cta">Teklif Alın</a>
+        </div>
+    </header>
+
+    <!-- ================= HERO & 3D SCROLL SEQUENCE ================= -->
+    <div class="scroll-konteyner" id="hero-scroll-container">
+        <section class="hero">
+
+            <canvas id="robot-canvas"></canvas>
+            <div class="hero-overlay"></div>
+
+            <div class="reklam-metni">
+                <div class="hero-badge-tag">
+                    <span class="pulse-dot"></span>
+                    DAKSİS MAKİNE OTOMASYON
+                </div>
+                <h1>İmalat Sanayine Akıllı Çözümler</h1>
+                <p>2020'den bugüne PLC yazılımı, robotik sistem entegrasyonu, pano imalatı ve saha revizyon hizmetleriyle üretiminize güç katıyoruz.</p>
+                <div class="hero-actions">
+                    <a href="iletisim.html" class="hero-btn-primary">
+                        Hemen Teklif Alın
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                    <a href="hizmetlerimiz.html" class="hero-btn-secondary">Hizmetlerimizi İnceleyin</a>
+                </div>
+            </div>
+
+            <div class="scroll-down-hint">
+                <div class="mouse-icon"></div>
+                <span>KAYDIRIN</span>
+            </div>
+
+        </section>
+    </div>
+
+    <!-- ================= ANA SAYFA ÇÖZÜMLER & İLETİŞİM BLOKLARI ================= -->
+    <section class="section-container" id="cozumler">
+        <div class="section-header">
+            <div class="section-tag">DAKSİS OTOMASYON</div>
+            <h2 class="section-title">İşletmenize Özel Çözümler</h2>
+            <p class="section-desc">Endüstriyel süreçlerinizi ileri mühendislik ve otomasyon altyapısıyla güçlendiriyoruz.</p>
+        </div>
+
+        <!-- ================= SERVICES HOVER LIST (4 HİZMET) ================= -->
+        <div class="services-hover-frame">
+            <div class="services-hover-inner">
+                
+                <!-- Sol: Dinamik Görsel Sahnesi -->
+                <div class="services-image-stage" id="services-image-stage">
+                    
+                    <!-- Görsel 1: Teknik Destek -->
+                    <div class="service-img-item active" data-service="1">
+                        <img src="images/service_1.jpg" alt="Daksis Teknik Destek">
+                        <div class="service-img-overlay"></div>
+                        <div class="service-img-badge">01 &bull; TEKNİK DESTEK & DEVREYE ALMA</div>
+                    </div>
+
+                    <!-- Görsel 2: Endüstriyel Yazılım -->
+                    <div class="service-img-item" data-service="2">
+                        <img src="images/service_2.jpg" alt="PLC & Endüstriyel Yazılım">
+                        <div class="service-img-overlay"></div>
+                        <div class="service-img-badge">02 &bull; PLC & ENDÜSTRİYEL YAZILIM</div>
+                    </div>
+
+                    <!-- Görsel 3: Arıza Tespiti -->
+                    <div class="service-img-item" data-service="3">
+                        <img src="images/service_3.jpg" alt="Arıza Tespiti & Revizyon">
+                        <div class="service-img-overlay"></div>
+                        <div class="service-img-badge">03 &bull; ARIZA TESPİTİ & REVİZYON</div>
+                    </div>
+
+                    <!-- Görsel 4: Otomasyon Çözümleri -->
+                    <div class="service-img-item" data-service="4">
+                        <img src="images/service_4.jpg" alt="Robotik Otomasyon Çözümleri">
+                        <div class="service-img-overlay"></div>
+                        <div class="service-img-badge">04 &bull; ROBOTİK OTOMASYON ÇÖZÜMLERİ</div>
+                    </div>
+
+                </div>
+
+                <!-- Sağ: İnteraktif Hizmet Listesi -->
+                <div class="services-list-container" id="services-list-container">
+                    
+                    <!-- 01: Teknik Destek -->
+                    <div class="service-list-item active" data-target="1">
+                        <div class="service-item-num">01</div>
+                        <div class="service-item-content">
+                            <div class="service-item-header">
+                                <h3 class="service-item-title">Teknik Destek</h3>
+                                <div class="service-item-arrow">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                                        <polyline points="7 7 17 7 17 17"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="service-item-desc">
+                                <p>Asenkron ve servo motor sürücü tedariği, hızlı parametre optimizasyonu, sahada devreye alma ve 7/24 kesintisiz teknik servis desteği.</p>
+                                <a href="hizmetlerimiz.html#surucu" class="service-item-link">Hizmeti Detaylı İncele &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 02: Endüstriyel Yazılım -->
+                    <div class="service-list-item" data-target="2">
+                        <div class="service-item-num">02</div>
+                        <div class="service-item-content">
+                            <div class="service-item-header">
+                                <h3 class="service-item-title">Endüstriyel Yazılım</h3>
+                                <div class="service-item-arrow">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                                        <polyline points="7 7 17 7 17 17"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="service-item-desc">
+                                <p>Siemens, Omron ve Schneider PLC / HMI programlama, SCADA kontrol ve izleme mimarisi, PLC-PC haberleşme ve veri transferi.</p>
+                                <a href="hizmetlerimiz.html#yazilim" class="service-item-link">Hizmeti Detaylı İncele &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 03: Arıza Tespiti -->
+                    <div class="service-list-item" data-target="3">
+                        <div class="service-item-num">03</div>
+                        <div class="service-item-content">
+                            <div class="service-item-header">
+                                <h3 class="service-item-title">Arıza Tespiti</h3>
+                                <div class="service-item-arrow">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                                        <polyline points="7 7 17 7 17 17"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="service-item-desc">
+                                <p>Üretim hatlarında yerinde hızlı arıza tespiti, otomasyon revizyonu, donanım bakım & onarımı ve sistem yazılım güncellemeleri.</p>
+                                <a href="hizmetlerimiz.html#ariza" class="service-item-link">Hizmeti Detaylı İncele &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 04: Otomasyon Çözümleri -->
+                    <div class="service-list-item" data-target="4">
+                        <div class="service-item-num">04</div>
+                        <div class="service-item-content">
+                            <div class="service-item-header">
+                                <h3 class="service-item-title">Otomasyon Çözümleri</h3>
+                                <div class="service-item-arrow">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                                        <polyline points="7 7 17 7 17 17"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="service-item-desc">
+                                <p>Makine proses otomasyonu, uçtan uca otomasyon projelendirme, robotik sistem entegrasyonu ve anahtar teslim hat kurulumları.</p>
+                                <a href="hizmetlerimiz.html#robot" class="service-item-link">Hizmeti Detaylı İncele &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ================= REFERENCES & CLIENT LOGO MARQUEE ================= -->
+    <section class="references-section-wrapper" id="referanslar">
+        <div class="references-container">
+            <div class="section-badge-wrapper">
+                <div class="section-badge">Referanslarımız</div>
+            </div>
+            <h2 class="section-title">Türkiye'nin Öncü Sanayi Kuruluşları Daksis'e Güveniyor</h2>
+            <p class="section-desc">Havacılıktan otomotive, beyaz eşyadan ağır sanayiye kadar Türkiye'nin lider üretim tesislerinde anahtar teslim otomasyon, pano ve robotik çözümler üretiyoruz.</p>
+        </div>
+
+        <!-- Marquee Frame -->
+        <div class="ref-marquee-outer">
+            <!-- Row 1: Sola Doğru Sonsuz Akış -->
+            <div class="ref-marquee-row ref-marquee-left">
+                <div class="ref-marquee-track">
+                    <!-- 1. Grup -->
+                    <div class="ref-logo-card">
+                        <img src="images/ref_arcelik.jpg" alt="Arçelik" loading="lazy">
+                        <span class="ref-logo-name">Arçelik</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_tei.jpg" alt="TEI - TUSAŞ Motor Sanayii" loading="lazy">
+                        <span class="ref-logo-name">TEI Havacılık</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_sisecam.png" alt="Şişecam" loading="lazy">
+                        <span class="ref-logo-name">Şişecam</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_alp.jpeg" alt="Alp Havacılık" loading="lazy">
+                        <span class="ref-logo-name">Alp Havacılık</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_eczacibasi.png" alt="Eczacıbaşı" loading="lazy">
+                        <span class="ref-logo-name">Eczacıbaşı</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_haier.png" alt="Haier" loading="lazy">
+                        <span class="ref-logo-name">Haier</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_abb.png" alt="ABB" loading="lazy">
+                        <span class="ref-logo-name">ABB Otomasyon</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_pek.png" alt="Pek Un" loading="lazy">
+                        <span class="ref-logo-name">Pek Pan</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_kamtech.jpg" alt="Kamtech" loading="lazy">
+                        <span class="ref-logo-name">Kamtech</span>
+                    </div>
+
+                    <!-- 1. Grup Tekrarı (Sonsuz Döngü İçin) -->
+                    <div class="ref-logo-card">
+                        <img src="images/ref_arcelik.jpg" alt="Arçelik" loading="lazy">
+                        <span class="ref-logo-name">Arçelik</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_tei.jpg" alt="TEI - TUSAŞ Motor Sanayii" loading="lazy">
+                        <span class="ref-logo-name">TEI Havacılık</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_sisecam.png" alt="Şişecam" loading="lazy">
+                        <span class="ref-logo-name">Şişecam</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_alp.jpeg" alt="Alp Havacılık" loading="lazy">
+                        <span class="ref-logo-name">Alp Havacılık</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_eczacibasi.png" alt="Eczacıbaşı" loading="lazy">
+                        <span class="ref-logo-name">Eczacıbaşı</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_haier.png" alt="Haier" loading="lazy">
+                        <span class="ref-logo-name">Haier</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_abb.png" alt="ABB" loading="lazy">
+                        <span class="ref-logo-name">ABB Otomasyon</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_pek.png" alt="Pek Un" loading="lazy">
+                        <span class="ref-logo-name">Pek Pan</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_kamtech.jpg" alt="Kamtech" loading="lazy">
+                        <span class="ref-logo-name">Kamtech</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: Sağa Doğru Sonsuz Akış -->
+            <div class="ref-marquee-row ref-marquee-right">
+                <div class="ref-marquee-track">
+                    <!-- 2. Grup -->
+                    <div class="ref-logo-card">
+                        <img src="images/ref_lava.png" alt="Lava Döküm" loading="lazy">
+                        <span class="ref-logo-name">Lava</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_kacarlar.png" alt="Kaçarlar" loading="lazy">
+                        <span class="ref-logo-name">Kaçarlar</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_nb_global.jpg" alt="NB Global" loading="lazy">
+                        <span class="ref-logo-name">NB Global</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_keyma.jpg" alt="Keyma" loading="lazy">
+                        <span class="ref-logo-name">Keyma</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_srm.png" alt="SRM" loading="lazy">
+                        <span class="ref-logo-name">SRM</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_elitok.jpg" alt="Elitok" loading="lazy">
+                        <span class="ref-logo-name">Elitok</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_esse.png" alt="Esse" loading="lazy">
+                        <span class="ref-logo-name">Esse</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_ss_makine.png" alt="SS Makine" loading="lazy">
+                        <span class="ref-logo-name">SS Makine</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_tgd.webp" alt="TGD" loading="lazy">
+                        <span class="ref-logo-name">TGD</span>
+                    </div>
+
+                    <!-- 2. Grup Tekrarı (Sonsuz Döngü İçin) -->
+                    <div class="ref-logo-card">
+                        <img src="images/ref_lava.png" alt="Lava Döküm" loading="lazy">
+                        <span class="ref-logo-name">Lava</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_kacarlar.png" alt="Kaçarlar" loading="lazy">
+                        <span class="ref-logo-name">Kaçarlar</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_nb_global.jpg" alt="NB Global" loading="lazy">
+                        <span class="ref-logo-name">NB Global</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_keyma.jpg" alt="Keyma" loading="lazy">
+                        <span class="ref-logo-name">Keyma</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_srm.png" alt="SRM" loading="lazy">
+                        <span class="ref-logo-name">SRM</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_elitok.jpg" alt="Elitok" loading="lazy">
+                        <span class="ref-logo-name">Elitok</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_esse.png" alt="Esse" loading="lazy">
+                        <span class="ref-logo-name">Esse</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_ss_makine.png" alt="SS Makine" loading="lazy">
+                        <span class="ref-logo-name">SS Makine</span>
+                    </div>
+                    <div class="ref-logo-card">
+                        <img src="images/ref_tgd.webp" alt="TGD" loading="lazy">
+                        <span class="ref-logo-name">TGD</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Framer Style Interactive Hint Pill -->
+        <div class="ref-slider-indicator-wrapper">
+            <div class="ref-slider-hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="10" y1="15" x2="10" y2="9"></line>
+                    <line x1="14" y1="15" x2="14" y2="9"></line>
+                </svg>
+                <span>İncelemek ve duraklatmak için logonun üzerine gelin</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FRAMER LIQUID GLASS FOOTER ================= -->
+    <div class="footer-liquid-wrapper">
+        <div class="liquid-footer-frame">
+            <footer class="liquid-footer-content">
+                
+                <!-- Top Row: Brand Info + Link Columns -->
+                <div class="footer-top-row">
+                    
+                    <!-- Brand Info -->
+                    <div class="footer-brand-col">
+                        <a href="index.html" class="footer-logo-link">
+                            <img src="images/logo.png" alt="Daksis Otomasyon Logo">
+                        </a>
+                        <p>2020'den bu yana imalat sanayine ileri mühendislik, PLC yazılımı ve robotik otomasyon çözümleri.</p>
+                    </div>
+
+                    <!-- Link Columns Grid (Kurumsal & İletişim) -->
+                    <div class="footer-links-grid">
+                        
+                        <div class="footer-link-col">
+                            <div class="footer-col-title">Kurumsal</div>
+                            <a href="index.html" class="footer-nav-link">Ana Sayfa</a>
+                            <a href="biz-kimiz.html" class="footer-nav-link">Kurumsal</a>
+                            <a href="hizmetlerimiz.html" class="footer-nav-link">Hizmetlerimiz</a>
+                            <a href="iletisim.html" class="footer-nav-link">İletişim & Teklif</a>
+                        </div>
+
+                        <div class="footer-link-col">
+                            <div class="footer-col-title">İletişim</div>
+                            <a href="tel:+905331430826" class="footer-nav-link">0533 143 08 26</a>
+                            <a href="mailto:satis@daksis.com" class="footer-nav-link">satis@daksis.com</a>
+                            <span class="footer-nav-link" style="color: rgba(20, 20, 25, 0.55); cursor: default;">EMKO Sanayi Sitesi, Eskişehir</span>
+                            <span class="footer-nav-link" style="color: rgba(20, 20, 25, 0.55); cursor: default;">Çalışma: 08:00 – 18:00</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Divider -->
+                <div class="footer-divider"></div>
+
+                <!-- Bottom Row: Copyright + Social Pills -->
+                <div class="footer-bottom-row">
+                    <div class="footer-copyright">
+                        © 2026 DAKSİS MAKİNE OTOMASYON. Tüm Hakları Saklıdır.
+                    </div>
+
+                    <div class="footer-social-group">
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="footer-social-pill" title="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.65 1.65 0 0 0 0-3.3 1.65 1.65 0 0 0 0 3.3m1.4 9.74V9.9H5.06v8.6h2.8z"/>
+                            </svg>
+                        </a>
+
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com" target="_blank" rel="noopener" class="footer-social-pill" title="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/905331430826" target="_blank" rel="noopener" class="footer-social-pill" title="WhatsApp: 0533 143 08 26">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17.472 14.382c-.301-.15-1.782-.879-2.057-.979-.276-.1-.476-.15-.677.15-.201.3-.778.979-.953 1.179-.176.2-.351.226-.652.076-.301-.15-1.27-.468-2.42-1.493-.894-.798-1.498-1.784-1.674-2.085-.176-.3-.019-.462.132-.612.136-.135.301-.351.452-.527.15-.176.201-.3.301-.501.1-.2.05-.376-.025-.526-.075-.15-.677-1.631-.928-2.235-.245-.588-.493-.508-.677-.518-.176-.01-.376-.01-.577-.01-.201 0-.527.075-.803.376-.276.3-1.054 1.03-1.054 2.512 0 1.482 1.079 2.913 1.23 3.114.15.2 2.124 3.243 5.145 4.548.718.31 1.28.496 1.718.635.722.23 1.378.197 1.898.12.58-.087 1.782-.728 2.033-1.431.25-.703.25-1.305.176-1.431-.075-.126-.276-.201-.577-.351z"/>
+                            </svg>
+                        </a>
+
+                        <!-- Telefon -->
+                        <a href="tel:+905331430826" class="footer-social-pill" title="Telefonla Arayın: 0533 143 08 26">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                        </a>
+
+                        <!-- E-Posta -->
+                        <a href="mailto:satis@daksis.com" class="footer-social-pill" title="E-Posta Gönderin: satis@daksis.com">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </a>
+
+                        <!-- Harita / Konum -->
+                        <a href="https://maps.google.com/maps?q=EMKO+Sanayi+Sitesi,+Odunpazar%C4%B1,+Eski%C5%9Fehir" target="_blank" rel="noopener" class="footer-social-pill" title="Google Haritada Görüntüle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+            </footer>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        /* ------------------ 1. CANVAS & 3D SEQUENCE ------------------ */
+        const canvas = document.getElementById("robot-canvas");
+        const ctx = canvas.getContext("2d");
+
+        const TOPLAM_KARE = 100;
+        const kareler = [];
+
+        let hedefKareIndex = 0;
+        let gosterilenKareIndex = 0;
+
+        function kareYolu(index) {
+            const numara = String(index + 1).padStart(3, "0");
+            return `images/frame_${numara}.webp`;
+        }
+
+        // 100 kareyi önceden yükle
+        for (let i = 0; i < TOPLAM_KARE; i++) {
+            const img = new Image();
+            img.src = kareYolu(i);
+            kareler.push(img);
+        }
+
+        function tekKareCiz(img) {
+            if (!img || !img.complete || img.naturalWidth === 0) return;
+
+            const olcek = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
+            const genislik = img.naturalWidth * olcek;
+            const yukseklik = img.naturalHeight * olcek;
+            const x = (canvas.width - genislik) / 2;
+            const y = (canvas.height - yukseklik) / 2;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, x, y, genislik, yukseklik);
+        }
+
+        function kareyiCiz(ondalikliIndex) {
+            const index = Math.min(TOPLAM_KARE - 1, Math.max(0, Math.round(ondalikliIndex)));
+            tekKareCiz(kareler[index]);
+        }
+
+        function canvasBoyutlandir() {
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = canvas.clientWidth * dpr;
+            canvas.height = canvas.clientHeight * dpr;
+            kareyiCiz(gosterilenKareIndex);
+        }
+
+        window.addEventListener('resize', canvasBoyutlandir);
+        kareler[0].onload = () => canvasBoyutlandir();
+        if (kareler[0].complete) canvasBoyutlandir();
+        window.addEventListener('DOMContentLoaded', canvasBoyutlandir);
+        window.addEventListener('load', canvasBoyutlandir);
+
+        /* ------------------ 2. SCROLL LISTENER (HERO SEQUENCE) ------------------ */
+        const scrollKonteyner = document.getElementById('hero-scroll-container');
+
+        window.addEventListener('scroll', () => {
+            if (!scrollKonteyner) return;
+
+            const containerRect = scrollKonteyner.getBoundingClientRect();
+            const totalScrollableDistance = scrollKonteyner.offsetHeight - window.innerHeight;
+            const scrolledDistance = -containerRect.top;
+
+            let scrollOrani = totalScrollableDistance > 0 ? (scrolledDistance / totalScrollableDistance) : 0;
+            scrollOrani = Math.min(Math.max(scrollOrani, 0), 1);
+
+            hedefKareIndex = scrollOrani * (TOPLAM_KARE - 1);
+        }, { passive: true });
+
+        // Akıcı animasyon döngüsü
+        function animasyonDongusu() {
+            const fark = hedefKareIndex - gosterilenKareIndex;
+
+            if (Math.abs(fark) > 0.001) {
+                gosterilenKareIndex += fark * 0.25;
+                kareyiCiz(gosterilenKareIndex);
+            }
+
+            requestAnimationFrame(animasyonDongusu);
+        }
+
+        requestAnimationFrame(animasyonDongusu);
+
+        /* ------------------ 3. INTERACTIVE SLIDING HOVER INDICATOR ------------------ */
+        const navMenu = document.getElementById("nav-menu");
+        const navIndicator = document.getElementById("nav-indicator");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        navLinks.forEach(link => {
+            link.addEventListener("mouseenter", () => {
+                const linkRect = link.getBoundingClientRect();
+                const menuRect = navMenu.getBoundingClientRect();
+                
+                const leftPos = linkRect.left - menuRect.left;
+                const width = linkRect.width;
+
+                navIndicator.style.left = `${leftPos}px`;
+                navIndicator.style.width = `${width}px`;
+                navIndicator.style.opacity = '1';
+            });
+        });
+
+        navMenu.addEventListener("mouseleave", () => {
+            navIndicator.style.opacity = '0';
+        });
+
+        /* ------------------ 4. MAGNETIC CTA BUTTON EFFECT ------------------ */
+        const ctaBtn = document.getElementById("magnetic-cta");
+        if (ctaBtn) {
+            ctaBtn.addEventListener("mousemove", (e) => {
+                const rect = ctaBtn.getBoundingClientRect();
+                const x = e.clientX - (rect.left + rect.width / 2);
+                const y = e.clientY - (rect.top + rect.height / 2);
+                ctaBtn.style.transform = `translate(${x * 0.25}px, ${y * 0.25}px) scale(1.04)`;
+            });
+
+            ctaBtn.addEventListener("mouseleave", () => {
+                ctaBtn.style.transform = `translate(0px, 0px) scale(1)`;
+            });
+        }
+
+        /* ------------------ 5. MOBILE MENU TOGGLE ------------------ */
+        const hamburgerBtn = document.getElementById("hamburger-btn");
+        const mobileDropdown = document.getElementById("mobile-dropdown");
+
+        hamburgerBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            hamburgerBtn.classList.toggle("active");
+            mobileDropdown.classList.toggle("open");
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!mobileDropdown.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+                hamburgerBtn.classList.remove("active");
+                mobileDropdown.classList.remove("open");
+            }
+        });
+
+        mobileDropdown.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                hamburgerBtn.classList.remove("active");
+                mobileDropdown.classList.remove("open");
+            });
+        });
+
+        /* ------------------ 6. DYNAMIC SERVICES HOVER LIST INTERACTION ------------------ */
+        const serviceItems = document.querySelectorAll('.service-list-item');
+        const serviceImages = document.querySelectorAll('.service-img-item');
+
+        function setActiveService(serviceIndex) {
+            serviceItems.forEach(item => {
+                if (item.dataset.target === serviceIndex) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+
+            serviceImages.forEach(img => {
+                if (img.dataset.service === serviceIndex) {
+                    img.classList.add('active');
+                } else {
+                    img.classList.remove('active');
+                }
+            });
+        }
+
+        serviceItems.forEach(item => {
+            // Hover (Desktop)
+            item.addEventListener('mouseenter', () => {
+                setActiveService(item.dataset.target);
+            });
+            // Click / Tap (Mobile & Tablet)
+            item.addEventListener('click', () => {
+                setActiveService(item.dataset.target);
+            });
+        });
+    </script>
+</body>
+</html>
