@@ -968,26 +968,50 @@
             .slice-carousel-container {
                 flex-direction: column;
                 height: auto;
-                gap: 16px;
+                gap: 12px;
             }
             .slice-card {
                 flex: none !important;
                 width: 100%;
-                height: 220px;
+                height: 144px;
                 border-radius: 24px;
+                transition:
+                    height 0.55s cubic-bezier(0.25, 1, 0.3, 1),
+                    border-color 0.35s ease,
+                    box-shadow 0.35s ease;
             }
             .slice-card.active {
-                height: 360px;
+                height: 420px;
             }
             .slice-vertical-label {
-                display: none;
+                display: block;
+                top: auto;
+                right: 22px;
+                bottom: 20px;
+                left: 22px;
+                transform: none;
+                transform-origin: left bottom;
+                overflow: hidden;
+                font-size: 1rem;
+                text-overflow: ellipsis;
             }
             .slice-expanded-content {
+                padding: 24px 20px;
+                opacity: 0 !important;
+                transform: translateY(8px) !important;
+                visibility: hidden !important;
+                pointer-events: none !important;
+                transition:
+                    opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                    visibility 0s 0.22s;
+            }
+            .slice-card.active .slice-expanded-content {
                 opacity: 1 !important;
                 transform: translateY(0) !important;
                 visibility: visible !important;
                 pointer-events: auto !important;
-                padding: 20px;
+                transition-delay: 0.28s, 0.28s, 0s;
             }
             .slice-title { font-size: 1.45rem; }
             .slice-desc { font-size: 0.88rem; }
@@ -1087,7 +1111,7 @@
 
                 <!-- Slice 1: PLC & SCADA -->
                 <div class="slice-card active" data-index="0" tabindex="0" role="button" aria-expanded="true" aria-label="01. PLC ve SCADA Yazılım Mimarisi">
-                    <div class="slice-bg-img" style="background-image: url('images/service_1.jpg');"></div>
+                    <div class="slice-bg-img" style="background-image: url('images/service_1.webp');"></div>
                     <div class="slice-overlay"></div>
                     
                     <span class="slice-vertical-label">01. PLC & SCADA Yazılım</span>
@@ -1117,7 +1141,7 @@
 
                 <!-- Slice 2: Robotik Hat Entegrasyonu -->
                 <div class="slice-card" data-index="1" tabindex="0" role="button" aria-expanded="false" aria-label="02. Endüstriyel Robotik Hat Entegrasyonu">
-                    <div class="slice-bg-img" style="background-image: url('images/service_2.jpg');"></div>
+                    <div class="slice-bg-img" style="background-image: url('images/service_2.webp');"></div>
                     <div class="slice-overlay"></div>
                     
                     <span class="slice-vertical-label">02. Robotik Entegrasyon</span>
@@ -1147,7 +1171,7 @@
 
                 <!-- Slice 3: Servo Motor & Sürücü -->
                 <div class="slice-card" data-index="2" tabindex="0" role="button" aria-expanded="false" aria-label="03. Servo Motor ve Sürücü Sistemleri">
-                    <div class="slice-bg-img" style="background-image: url('images/service_3.jpg');"></div>
+                    <div class="slice-bg-img" style="background-image: url('images/service_3.webp');"></div>
                     <div class="slice-overlay"></div>
                     
                     <span class="slice-vertical-label">03. Motor & Sürücü</span>
@@ -1176,7 +1200,7 @@
 
                 <!-- Slice 4: Elektrik Panosu & Revizyon -->
                 <div class="slice-card" data-index="3" tabindex="0" role="button" aria-expanded="false" aria-label="04. Elektrik Panosu İmalatı ve Hat Revizyonu">
-                    <div class="slice-bg-img" style="background-image: url('images/service_4.jpg');"></div>
+                    <div class="slice-bg-img" style="background-image: url('images/service_4.webp');"></div>
                     <div class="slice-overlay"></div>
                     
                     <span class="slice-vertical-label">04. Pano & Hat Revizyonu</span>
