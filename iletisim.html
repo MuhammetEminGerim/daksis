@@ -756,25 +756,25 @@
 <body>
 
     <!-- ================= FLOATING GLASS NAVBAR ================= -->
-    <header class="nav-wrapper">
-        <div class="floating-pill" id="navbar-pill">
-            
-            <a href="index.html" class="nav-logo" title="Daksis Makine Otomasyon">
-                <img src="images/logo.png" alt="Daksis Otomasyon Logo">
+        <!-- ================= NAVBARCORPORATE ================= -->
+    <header class="corporate-header" id="corporate-header">
+        <div class="corporate-header-inner">
+            <a href="index.html" class="corp-logo-link" title="DAKSİS MAKİNE OTOMASYON">
+                <img src="images/reallogo.png?v=3" alt="Daksis Logo">
             </a>
 
             <nav>
-                <ul class="nav-menu" id="nav-menu">
-                    <div class="nav-indicator" id="nav-indicator"></div>
-                    <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
-                    <li><a href="biz-kimiz.html" class="nav-link">Kurumsal</a></li>
-                    <li><a href="hizmetlerimiz.html" class="nav-link">Hizmetlerimiz</a></li>
-                    <li><a href="iletisim.html" class="nav-link active">İletişim</a></li>
+                <ul class="corp-nav-menu">
+                    <li><a href="index.html" class="corp-nav-link ">Ana Sayfa</a></li>
+                    <li><a href="biz-kimiz.html" class="corp-nav-link ">Kurumsal</a></li>
+                    <li><a href="hizmetlerimiz.html" class="corp-nav-link ">Hizmetlerimiz</a></li>
+                    <li><a href="iletisim.html" class="corp-nav-link active">İletişim</a></li>
                 </ul>
             </nav>
 
-            <div class="nav-actions">
-                <a href="iletisim.html" class="nav-cta-btn" id="magnetic-cta">
+            <div class="corp-actions-group">
+                <a href="tel:+905331430826" class="corp-phone-link">0533 143 08 26</a>
+                <a href="iletisim.html" class="corp-cta-btn">
                     <span>Teklif Alın</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -782,7 +782,7 @@
                     </svg>
                 </a>
 
-                <button class="nav-hamburger" id="hamburger-btn" aria-label="Menüyü Aç/Kapat">
+                <button class="corp-hamburger-btn" id="corp-hamburger-btn" aria-label="Menüyü Aç">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -790,12 +790,12 @@
             </div>
         </div>
 
-        <div class="mobile-dropdown" id="mobile-dropdown">
-            <a href="index.html">Ana Sayfa</a>
-            <a href="biz-kimiz.html">Kurumsal</a>
-            <a href="hizmetlerimiz.html">Hizmetlerimiz</a>
+        <div class="corp-mobile-menu" id="corp-mobile-dropdown">
+            <a href="index.html" class="">Ana Sayfa</a>
+            <a href="biz-kimiz.html" class="">Kurumsal</a>
+            <a href="hizmetlerimiz.html" class="">Hizmetlerimiz</a>
             <a href="iletisim.html" class="active">İletişim</a>
-            <a href="iletisim.html" class="nav-cta-btn mobile-cta">Teklif Alın</a>
+            <a href="iletisim.html" class="corp-mobile-cta">Teklif Alın &rarr;</a>
         </div>
     </header>
 
@@ -942,7 +942,7 @@
                     <!-- Brand Info -->
                     <div class="footer-brand-col">
                         <a href="index.html" class="footer-logo-link">
-                            <img src="images/logo.png" alt="Daksis Otomasyon Logo">
+                            <img src="images/reallogo.png?v=3" alt="Daksis Otomasyon Logo">
                         </a>
                         <p>2020'den bu yana imalat sanayine ileri mühendislik, PLC yazılımı ve robotik otomasyon çözümleri.</p>
                     </div>
@@ -1096,5 +1096,50 @@
             });
         });
     </script>
+    <script>
+        
+</script>
+    <script>
+        
+</script>
+    <script>
+        /* Frosted Glass Header Scroll */
+        const frostedHeader = document.getElementById("corporate-header");
+        window.addEventListener("scroll", () => {
+            if (frostedHeader) {
+                if (window.scrollY > 20) {
+                    frostedHeader.classList.add("scrolled");
+                } else {
+                    frostedHeader.classList.remove("scrolled");
+                }
+            }
+        }, { passive: true });
+</script>
+    <script>
+        /* Header Scroll Effect (Transparent to Dark Blur on scroll) */
+        const corpHeader = document.getElementById("corporate-header");
+        window.addEventListener("scroll", () => {
+            if (corpHeader) {
+                if (window.scrollY > 30) {
+                    corpHeader.classList.add("scrolled");
+                } else {
+                    corpHeader.classList.remove("scrolled");
+                }
+            }
+        }, { passive: true });
+</script>
+    <script>
+        /* Header Scroll Effect (Transparent -> Frosted White Blur) */
+        const corpHeader = document.getElementById("corporate-header");
+        window.addEventListener("scroll", () => {
+            if (corpHeader) {
+                if (window.scrollY > 25) {
+                    corpHeader.classList.add("scrolled");
+                } else {
+                    corpHeader.classList.remove("scrolled");
+                }
+            }
+        }, { passive: true });
+</script>
 </body>
 </html>
