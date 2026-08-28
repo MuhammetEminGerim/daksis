@@ -129,3 +129,13 @@ test("yayında olmayan dil ve genel sosyal medya bağlantıları gösterilmez", 
         assert.doesNotMatch(page.source, /href=["']https:\/\/www\.(?:linkedin|instagram)\.com\/?["']/i, `${page.name}: genel sosyal medya bağlantısı var`);
     }
 });
+
+test("ana sayfalar mevcut marka görselini favicon olarak tanımlar", () => {
+    for (const page of pages) {
+        assert.match(
+            page.source,
+            /<link\s+rel=["']icon["']\s+href=["']images\/reallogo\.png["']\s*>/i,
+            `${page.name}: favicon tanımı eksik`,
+        );
+    }
+});
