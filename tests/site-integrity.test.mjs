@@ -139,3 +139,13 @@ test("ana sayfalar mevcut marka görselini favicon olarak tanımlar", () => {
         );
     }
 });
+
+test("ana sayfalar doğrulanmış Instagram profilini kullanır", () => {
+    for (const page of pages) {
+        assert.match(
+            page.source,
+            /href=["']https:\/\/www\.instagram\.com\/daksismakinaotomasyon\/?["']/i,
+            `${page.name}: Daksis Instagram bağlantısı eksik`,
+        );
+    }
+});
