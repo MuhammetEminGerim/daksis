@@ -14,7 +14,7 @@
             --card-bg: rgba(255, 255, 255, 0.84);
             --card-inner-shadow: inset 0px 1px 1px 0px rgba(255, 255, 255, 0.95);
             --frame-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(0, 0, 0, 0.02);
-            
+
             --text-primary: #09090b;
             --text-secondary: #475569;
             --text-muted: #64748b;
@@ -36,7 +36,7 @@
             flex-direction: column;
             margin: 0;
             background-color: #f8fafc;
-            background-image: 
+            background-image:
                 radial-gradient(ellipse 90% 50% at 50% 0%, rgba(224, 236, 252, 0.45) 0%, transparent 100%),
                 radial-gradient(ellipse 70% 40% at 90% 45%, rgba(241, 245, 249, 0.5) 0%, transparent 100%),
                 radial-gradient(ellipse 80% 50% at 10% 85%, rgba(226, 232, 240, 0.35) 0%, transparent 100%);
@@ -48,12 +48,12 @@
             line-height: 1.6;
         }
 
-        
-        
-        
-        
-        
-        
+
+
+
+
+
+
         /* ================= ULTRA-LUXURY FROSTED GLASS NAVBAR ================= */
         .corporate-header {
             position: fixed;
@@ -69,9 +69,9 @@
             box-shadow: none;
             display: flex;
             align-items: center;
-            transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
-                        backdrop-filter 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
-                        border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+            transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                        backdrop-filter 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
                         box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -273,7 +273,7 @@
         .corp-mobile-menu {
             display: none;
             position: absolute;
-            top: 76px;
+            top: 82px;
             left: 0;
             width: 100%;
             background: rgba(255, 255, 255, 0.96);
@@ -319,6 +319,69 @@
             .corp-phone-link { display: none; }
             .corp-actions-group .corp-cta-btn { display: none; }
             .corp-hamburger-btn { display: flex; }
+        }
+
+
+        /* ================= LANG SWITCHER PILL ================= */
+        .corp-lang-switcher {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            padding: 4px 6px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            user-select: none;
+        }
+
+        .corp-lang-switcher:hover {
+            background: rgba(255, 255, 255, 0.22);
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .corporate-header.scrolled .corp-lang-switcher {
+            background: rgba(0, 0, 0, 0.05);
+            border-color: rgba(0, 0, 0, 0.08);
+        }
+
+        .corporate-header.scrolled .corp-lang-switcher:hover {
+            background: rgba(0, 0, 0, 0.09);
+        }
+
+        .lang-btn {
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            letter-spacing: 0.03em;
+        }
+
+        .lang-btn:hover {
+            color: #ffffff;
+        }
+
+        .lang-btn.active {
+            background: #8b0019;
+            color: #ffffff !important;
+            box-shadow: 0 2px 6px rgba(139, 0, 25, 0.35);
+        }
+
+        .corporate-header.scrolled .lang-btn {
+            color: #64748b;
+        }
+
+        .corporate-header.scrolled .lang-btn:hover {
+            color: #0f172a;
+        }
+
+        .corporate-header.scrolled .lang-btn.active {
+            background: #8b0019;
+            color: #ffffff !important;
         }
 
         /* ================= MAIN WITH HERO.PNG ================= */
@@ -405,7 +468,7 @@
             color: rgba(255, 255, 255, 0.75);
             line-height: 1.65;
             margin-bottom: 32px;
-        
+
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);}
 
         .hero-actions {
@@ -427,15 +490,15 @@
             align-items: center;
             gap: 10px;
             border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.28), 
-                        inset 0px -1px 1px 0px rgba(0, 0, 0, 0.5), 
+            box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.28),
+                        inset 0px -1px 1px 0px rgba(0, 0, 0, 0.5),
                         0 8px 24px rgba(0, 0, 0, 0.4);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .hero-btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.4), 
+            box-shadow: inset 0px 1px 0px 0px rgba(255, 255, 255, 0.4),
                         0 12px 32px rgba(0, 0, 0, 0.55);
         }
 
@@ -562,7 +625,7 @@
             padding: 1.5px;
             border-radius: 36px;
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(226, 232, 240, 0.55) 100%);
-            box-shadow: 0 16px 40px -12px rgba(15, 23, 42, 0.06), 
+            box-shadow: 0 16px 40px -12px rgba(15, 23, 42, 0.06),
                         0 2px 6px rgba(0, 0, 0, 0.02);
             margin-bottom: 40px;
         }
@@ -586,7 +649,7 @@
             border-radius: 28px;
             overflow: hidden;
             position: relative;
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), 
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8),
                         0 16px 36px -8px rgba(15, 23, 42, 0.14);
             background: #f1f5f9;
             min-height: 450px;
@@ -1143,7 +1206,7 @@
             .home-cards-4 { grid-template-columns: 1fr; }
         }
 
-        /* ================= AUTHENTIC FRAMER LIQUID GLASS FOOTER ================= */
+                /* ================= AUTHENTIC FRAMER LIQUID GLASS FOOTER ================= */
         .footer-liquid-wrapper {
             width: 100%;
             max-width: 1140px;
@@ -1159,7 +1222,7 @@
             padding: 3px;
             border-radius: 36px;
             background: linear-gradient(180deg, #ffffff 0%, rgba(220, 228, 240, 0.9) 30%, rgba(195, 205, 220, 0.75) 70%, #ffffff 100%);
-            box-shadow: 0 20px 50px -12px rgba(100, 115, 140, 0.16), 
+            box-shadow: 0 20px 50px -12px rgba(100, 115, 140, 0.16),
                         0 2px 10px rgba(0, 0, 0, 0.02);
         }
 
@@ -1169,7 +1232,7 @@
             -webkit-backdrop-filter: blur(28px) saturate(160%);
             border-radius: 33px;
             padding: 36px 40px 24px 40px;
-            box-shadow: inset 0px 1.5px 1px 0px rgba(255, 255, 255, 1), 
+            box-shadow: inset 0px 1.5px 1px 0px rgba(255, 255, 255, 1),
                         inset 0px -1px 1.5px 0px rgba(160, 175, 200, 0.12);
             display: flex;
             flex-direction: column;
@@ -1200,7 +1263,7 @@
         }
 
         .footer-logo-link img {
-            height: 32px;
+            height: 38px;
             width: auto;
             object-fit: contain;
             filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.08));
@@ -1213,64 +1276,8 @@
             margin: 0;
         }
 
-        .footer-newsletter-form {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            width: 100%;
-            margin-top: 4px;
-        }
-
-        .footer-email-field {
-            flex: 1;
-            height: 38px;
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 999px;
-            padding: 0 16px;
-            display: flex;
-            align-items: center;
-            box-shadow: inset 0px 1px 2px 0px rgba(0, 0, 0, 0.04), 
-                        0px 6px 16px -4px rgba(148, 160, 181, 0.15);
-            border: 1px solid rgba(203, 213, 225, 0.8);
-        }
-
-        .footer-email-field input {
-            background: transparent;
-            border: none;
-            outline: none;
-            color: #0f172a;
-            font-size: 0.84rem;
-            font-family: inherit;
-            width: 100%;
-        }
-
-        .footer-email-field input::placeholder {
-            color: #94a3b8;
-        }
-
-        .footer-glass-btn {
-            height: 38px;
-            padding: 0 18px;
-            background: #0f172a;
-            border: none;
-            border-radius: 999px;
-            color: #ffffff;
-            font-weight: 600;
-            font-size: 0.82rem;
-            cursor: pointer;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
-            transition: transform 0.2s ease, background 0.2s ease;
-            white-space: nowrap;
-        }
-
-        .footer-glass-btn:hover {
-            transform: scale(1.03);
-            background: var(--accent-orange);
-        }
-
         .footer-links-grid {
             display: flex;
-            align-items: flex-start;
             gap: 48px;
             flex-wrap: wrap;
         }
@@ -1278,39 +1285,36 @@
         .footer-link-col {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 8px;
+            min-width: 120px;
         }
 
         .footer-col-title {
             font-size: 0.74rem;
             font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
             color: #94a3b8;
-            padding: 4px 10px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
             margin-bottom: 4px;
         }
 
         .footer-nav-link {
-            padding: 5px 12px;
-            color: #475569;
+            color: #334155;
             text-decoration: none;
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             font-weight: 500;
-            border-radius: 999px;
-            transition: color 0.2s ease, background 0.2s ease;
-            white-space: nowrap;
+            transition: color 0.2s ease, transform 0.2s ease;
         }
 
         .footer-nav-link:hover {
-            color: #0f172a;
-            background: rgba(255, 255, 255, 0.85);
+            color: #8b0019;
+            transform: translateX(2px);
         }
 
         .footer-divider {
             width: 100%;
             height: 1px;
-            background-color: rgba(15, 23, 42, 0.06);
+            background: linear-gradient(90deg, rgba(226, 232, 240, 0) 0%, rgba(203, 213, 225, 0.6) 50%, rgba(226, 232, 240, 0) 100%);
         }
 
         .footer-bottom-row {
@@ -1323,45 +1327,43 @@
         }
 
         .footer-copyright {
-            font-size: 0.80rem;
+            font-size: 0.8rem;
             color: #64748b;
+            font-weight: 500;
         }
 
         .footer-social-group {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .footer-social-pill {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background-color: rgba(255, 255, 255, 0.85);
-            border: 1px solid rgba(203, 213, 225, 0.6);
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: #0f172a;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(203, 213, 225, 0.6);
+            color: #475569;
             text-decoration: none;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .footer-social-pill:hover {
             transform: translateY(-2px);
-            background-color: #0f172a;
-            color: #ffffff;
+            background: #ffffff;
+            color: #8b0019;
+            border-color: rgba(139, 0, 25, 0.3);
+            box-shadow: 0 4px 12px rgba(139, 0, 25, 0.15);
         }
 
-        .footer-social-pill svg { width: 16px; height: 16px; }
-
-        @media (max-width: 860px) {
-            .liquid-footer-content { padding: 28px 24px 20px 24px; gap: 20px; }
-            .footer-top-row { flex-direction: column; gap: 28px; }
-            .footer-brand-col { max-width: 100%; }
-            .footer-links-grid { width: 100%; justify-content: space-between; gap: 20px; }
-            .footer-bottom-row { flex-direction: column; align-items: flex-start; }
+        .footer-social-pill svg {
+            width: 15px;
+            height: 15px;
         }
     </style>
 </head>
@@ -1385,7 +1387,6 @@
             </nav>
 
             <div class="corp-actions-group">
-                <a href="tel:+905331430826" class="corp-phone-link">0533 143 08 26</a>
                 <a href="iletisim.html" class="corp-cta-btn">
                     <span>Teklif Alın</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1454,10 +1455,10 @@
         <!-- ================= SERVICES HOVER LIST (4 HİZMET) ================= -->
         <div class="services-hover-frame">
             <div class="services-hover-inner">
-                
+
                 <!-- Sol: Dinamik Görsel Sahnesi -->
                 <div class="services-image-stage" id="services-image-stage">
-                    
+
                     <!-- Görsel 1: Teknik Destek -->
                     <div class="service-img-item active" data-service="1">
                         <img src="images/service_1.jpg" alt="Daksis Teknik Destek">
@@ -1490,7 +1491,7 @@
 
                 <!-- Sağ: İnteraktif Hizmet Listesi -->
                 <div class="services-list-container" id="services-list-container">
-                    
+
                     <!-- 01: Teknik Destek -->
                     <div class="service-list-item active" data-target="1">
                         <div class="service-item-num">01</div>
@@ -1767,13 +1768,14 @@
     </section>
 
     <!-- ================= FRAMER LIQUID GLASS FOOTER ================= -->
+        <!-- ================= FOOTER ================= -->
     <div class="footer-liquid-wrapper">
         <div class="liquid-footer-frame">
             <footer class="liquid-footer-content">
-                
+
                 <!-- Top Row: Brand Info + Link Columns -->
                 <div class="footer-top-row">
-                    
+
                     <!-- Brand Info -->
                     <div class="footer-brand-col">
                         <a href="index.html" class="footer-logo-link">
@@ -1784,7 +1786,7 @@
 
                     <!-- Link Columns Grid (Kurumsal & İletişim) -->
                     <div class="footer-links-grid">
-                        
+
                         <div class="footer-link-col">
                             <div class="footer-col-title">Kurumsal</div>
                             <a href="index.html" class="footer-nav-link">Ana Sayfa</a>
@@ -1808,56 +1810,32 @@
                 <!-- Divider -->
                 <div class="footer-divider"></div>
 
-                <!-- Bottom Row: Copyright + Social Pills -->
+                <!-- Bottom Row: Copyright + Social Media Pills -->
                 <div class="footer-bottom-row">
                     <div class="footer-copyright">
                         © 2026 DAKSİS MAKİNE OTOMASYON. Tüm Hakları Saklıdır.
                     </div>
 
                     <div class="footer-social-group">
-                        <!-- LinkedIn -->
-                        <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="footer-social-pill" title="LinkedIn">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.65 1.65 0 0 0 0-3.3 1.65 1.65 0 0 0 0 3.3m1.4 9.74V9.9H5.06v8.6h2.8z"/>
-                            </svg>
-                        </a>
-
-                        <!-- Instagram -->
-                        <a href="https://www.instagram.com" target="_blank" rel="noopener" class="footer-social-pill" title="Instagram">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                            </svg>
-                        </a>
-
                         <!-- WhatsApp -->
                         <a href="https://wa.me/905331430826" target="_blank" rel="noopener" class="footer-social-pill" title="WhatsApp: 0533 143 08 26">
                             <svg viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M17.472 14.382c-.301-.15-1.782-.879-2.057-.979-.276-.1-.476-.15-.677.15-.201.3-.778.979-.953 1.179-.176.2-.351.226-.652.076-.301-.15-1.27-.468-2.42-1.493-.894-.798-1.498-1.784-1.674-2.085-.176-.3-.019-.462.132-.612.136-.135.301-.351.452-.527.15-.176.201-.3.301-.501.1-.2.05-.376-.025-.526-.075-.15-.677-1.631-.928-2.235-.245-.588-.493-.508-.677-.518-.176-.01-.376-.01-.577-.01-.201 0-.527.075-.803.376-.276.3-1.054 1.03-1.054 2.512 0 1.482 1.079 2.913 1.23 3.114.15.2 2.124 3.243 5.145 4.548.718.31 1.28.496 1.718.635.722.23 1.378.197 1.898.12.58-.087 1.782-.728 2.033-1.431.25-.703.25-1.305.176-1.431-.075-.126-.276-.201-.577-.351z"/>
+                                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c4.54 0 8.24 3.7 8.24 8.24 0 2.2-.86 4.27-2.42 5.82a8.188 8.188 0 0 1-5.82 2.42c-1.46 0-2.88-.39-4.14-1.13l-.3-.18-3.08.81.82-3-.2-.31a8.216 8.216 0 0 1-1.26-4.43c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.64c-.25-.13-1.47-.73-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.65.81-.79.98-.15.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.36-.77-1.86-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.59.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29z"/>
                             </svg>
                         </a>
 
                         <!-- Telefon -->
-                        <a href="tel:+905331430826" class="footer-social-pill" title="Telefonla Arayın: 0533 143 08 26">
+                        <a href="tel:+905331430826" class="footer-social-pill" title="Telefon: 0533 143 08 26">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                             </svg>
                         </a>
 
                         <!-- E-Posta -->
-                        <a href="mailto:satis@daksis.com" class="footer-social-pill" title="E-Posta Gönderin: satis@daksis.com">
+                        <a href="mailto:satis@daksis.com" class="footer-social-pill" title="E-Posta: satis@daksis.com">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                                 <polyline points="22,6 12,13 2,6"></polyline>
-                            </svg>
-                        </a>
-
-                        <!-- Harita / Konum -->
-                        <a href="https://maps.google.com/maps?q=EMKO+Sanayi+Sitesi,+Odunpazar%C4%B1,+Eski%C5%9Fehir" target="_blank" rel="noopener" class="footer-social-pill" title="Google Haritada Görüntüle">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                <circle cx="12" cy="10" r="3"></circle>
                             </svg>
                         </a>
                     </div>
@@ -1868,33 +1846,46 @@
     </div>
 
     <!-- ================= JAVASCRIPT ================= -->
-        <script>
-        /* ------------------ 1. INTERACTIVE SLIDING HOVER INDICATOR ------------------ */
-        const navMenu = document.getElementById("nav-menu");
-        const navIndicator = document.getElementById("nav-indicator");
-        const navLinks = document.querySelectorAll(".nav-link");
+    <script>
+        /* 1. Mobile Menu Toggle */
+        const corpHamburger = document.getElementById("corp-hamburger-btn");
+        const corpMobileDropdown = document.getElementById("corp-mobile-dropdown");
 
-        if (navMenu && navIndicator) {
-            navLinks.forEach(link => {
-                link.addEventListener("mouseenter", () => {
-                    const linkRect = link.getBoundingClientRect();
-                    const menuRect = navMenu.getBoundingClientRect();
-                    
-                    const leftPos = linkRect.left - menuRect.left;
-                    const width = linkRect.width;
-
-                    navIndicator.style.left = `${leftPos}px`;
-                    navIndicator.style.width = `${width}px`;
-                    navIndicator.style.opacity = '1';
-                });
+        if (corpHamburger && corpMobileDropdown) {
+            corpHamburger.addEventListener("click", (e) => {
+                e.stopPropagation();
+                corpHamburger.classList.toggle("active");
+                corpMobileDropdown.classList.toggle("open");
             });
 
-            navMenu.addEventListener("mouseleave", () => {
-                navIndicator.style.opacity = '0';
+            document.addEventListener("click", (e) => {
+                if (!corpMobileDropdown.contains(e.target) && !corpHamburger.contains(e.target)) {
+                    corpHamburger.classList.remove("active");
+                    corpMobileDropdown.classList.remove("open");
+                }
+            });
+
+            corpMobileDropdown.querySelectorAll("a").forEach(link => {
+                link.addEventListener("click", () => {
+                    corpHamburger.classList.remove("active");
+                    corpMobileDropdown.classList.remove("open");
+                });
             });
         }
 
-        /* ------------------ 2. MAGNETIC CTA BUTTON EFFECT ------------------ */
+        /* 3. Header Scroll Effect (Transparent -> Frosted White Blur on Scroll) */
+        const corpHeader = document.getElementById("corporate-header");
+        window.addEventListener("scroll", () => {
+            if (corpHeader) {
+                if (window.scrollY > 25) {
+                    corpHeader.classList.add("scrolled");
+                } else {
+                    corpHeader.classList.remove("scrolled");
+                }
+            }
+        }, { passive: true });
+
+        /* 4. Magnetic CTA Button Effect */
         const ctaBtn = document.getElementById("magnetic-cta");
         if (ctaBtn) {
             ctaBtn.addEventListener("mousemove", (e) => {
@@ -1909,83 +1900,39 @@
             });
         }
 
-        /* ------------------ 3. MOBILE MENU TOGGLE ------------------ */
-        const hamburgerBtn = document.getElementById("hamburger-btn");
-        const mobileDropdown = document.getElementById("mobile-dropdown");
-
-        if (hamburgerBtn && mobileDropdown) {
-            hamburgerBtn.addEventListener("click", (e) => {
-                e.stopPropagation();
-                hamburgerBtn.classList.toggle("active");
-                mobileDropdown.classList.toggle("open");
-            });
-
-            document.addEventListener("click", (e) => {
-                if (!mobileDropdown.contains(e.target) && !hamburgerBtn.contains(e.target)) {
-                    hamburgerBtn.classList.remove("active");
-                    mobileDropdown.classList.remove("open");
-                }
-            });
-        }
-
-        /* ------------------ 4. SERVICES TABS / HOVER LIST ------------------ */
+        /* 5. Interactive Services Hover & Click Slice Animation */
         const serviceItems = document.querySelectorAll('.service-list-item');
         const serviceImages = document.querySelectorAll('.service-img-item');
 
         if (serviceItems.length > 0) {
+            function activateService(targetId) {
+                serviceItems.forEach(i => {
+                    if (i.dataset.target === targetId) {
+                        i.classList.add('active');
+                    } else {
+                        i.classList.remove('active');
+                    }
+                });
+
+                serviceImages.forEach(img => {
+                    if (img.dataset.service === targetId) {
+                        img.classList.add('active');
+                    } else {
+                        img.classList.remove('active');
+                    }
+                });
+            }
+
             serviceItems.forEach(item => {
                 item.addEventListener('mouseenter', () => {
-                    const target = item.dataset.target;
-                    serviceItems.forEach(i => i.classList.toggle('active', i.dataset.target === target));
-                    serviceImages.forEach(img => img.classList.toggle('active', img.dataset.service === target));
+                    activateService(item.dataset.target);
+                });
+
+                item.addEventListener('click', () => {
+                    activateService(item.dataset.target);
                 });
             });
         }
     </script>
-    <script>
-        
-</script>
-    <script>
-        
-</script>
-    <script>
-        /* Frosted Glass Header Scroll */
-        const frostedHeader = document.getElementById("corporate-header");
-        window.addEventListener("scroll", () => {
-            if (frostedHeader) {
-                if (window.scrollY > 20) {
-                    frostedHeader.classList.add("scrolled");
-                } else {
-                    frostedHeader.classList.remove("scrolled");
-                }
-            }
-        }, { passive: true });
-</script>
-    <script>
-        /* Header Scroll Effect (Transparent to Dark Blur on scroll) */
-        const corpHeader = document.getElementById("corporate-header");
-        window.addEventListener("scroll", () => {
-            if (corpHeader) {
-                if (window.scrollY > 30) {
-                    corpHeader.classList.add("scrolled");
-                } else {
-                    corpHeader.classList.remove("scrolled");
-                }
-            }
-        }, { passive: true });
-</script>
-    <script>
-        /* Header Scroll Effect (Transparent -> Frosted White Blur) */
-        const corpHeader = document.getElementById("corporate-header");
-        window.addEventListener("scroll", () => {
-            if (corpHeader) {
-                if (window.scrollY > 25) {
-                    corpHeader.classList.add("scrolled");
-                } else {
-                    corpHeader.classList.remove("scrolled");
-                }
-            }
-        }, { passive: true });
-</script>
 </body>
 </html>
